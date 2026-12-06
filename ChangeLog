@@ -1,4 +1,4 @@
-version 4.1 (06-Dec-2026):
+version 5.0 (06-Dec-2026):
 	New features:
 	- |post_finish| snippet action: runs once when the snippet leaves
 	  the active stack, whether through tabbing past the final
