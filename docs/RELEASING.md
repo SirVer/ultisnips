@@ -23,8 +23,13 @@ Maintainer notes for cutting a new release.
    - GitHub UI: Releases → "Draft a new release" → choose the tag. This
      automatically attaches the right files to the release.
    - Title: `UltiSnips <X.Y>`.
-   - Notes: paste the `version <X.Y>` section from `ChangeLog`. GitHub is picky
-     about markdown, so you need to do some manual editing.
+   - Notes: the `version <X.Y>` section from `ChangeLog`. GitHub renders
+     every newline as a hard break, so convert the hard-wrapped section
+     first:
+
+     ```
+     ./scripts/release-notes.py <X.Y> > notes.md
+     ```
 
 4. **Build the slim vim.org archive.**
 
