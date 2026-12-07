@@ -54,3 +54,15 @@ Maintainer notes for cutting a new release.
    > the upload endpoint itself appears broken. 4.0 was therefore
    > **not** uploaded to vim.org. Retry on the next release; if the
    > form is still broken, contact vim.org admins.
+
+   > **Note (2026-12-07, 5.0):** still broken, 5.0 was **not** uploaded
+   > to vim.org either. The server limits the request body, and this
+   > reproduces without login: a multipart POST to
+   > `add_script_version.php` with a file of 160 KB or less is accepted
+   > (302 to the login page), 200 KB or more returns 413. The slim zip
+   > is 269 KB. Whether a logged-in upload of a small file still fails
+   > as it did for 4.0 was not re-tested. Reported as
+   > https://github.com/vim/vim/issues/22162; check that issue before
+   > retrying. If the limit stays, a runtime-only `tar.gz` of the tag
+   > (no tests, Docker files or `uv.lock`) is about 131 KB and would
+   > fit under it.
